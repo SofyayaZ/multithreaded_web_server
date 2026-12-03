@@ -22,7 +22,9 @@ add_library(http_server_lib STATIC
 
             src/server/client_handler.cpp 
             src/server/http_server.cpp 
-            src/server/thread_pool.cpp 
+            src/server/thread_pool.cpp
+
+            src/transport/tcp_transport.cpp
 )
 
 # Public API headers
@@ -72,7 +74,9 @@ target_sources(unit_tests
                tests/test_headers.cpp
                tests/test_http_status.cpp
                tests/test_request_parser.cpp
+               tests/test_result.cpp
                tests/test_router.cpp
+               tests/test_transport.cpp
 )
 
 target_include_directories(unit_tests
