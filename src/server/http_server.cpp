@@ -3,7 +3,6 @@
 #include "adapters/adapt_handler.hpp"
 #include "app_interface/application_handler.hpp"
 #include "app_interface/server_config.hpp"
-#include "client_handler.hpp"
 #include "http/http_handler.hpp"
 #include "http_method.hpp"
 #include "http/request_parser.hpp"

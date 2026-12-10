@@ -18,11 +18,9 @@ add_library(http_server_lib STATIC
 
             src/http/request_parser.cpp 
             src/http/response_serializer.cpp 
-            src/http/send_response.cpp 
 
             src/routing/router.cpp 
 
-            src/server/client_handler.cpp 
             src/server/http_server.cpp 
             src/server/thread_pool.cpp
 
@@ -72,7 +70,6 @@ include(CTest)
 
 target_sources(unit_tests
                PRIVATE
-               tests/test_client_handler.cpp
                tests/test_connection.cpp
                tests/test_headers.cpp
                tests/test_http_status.cpp
