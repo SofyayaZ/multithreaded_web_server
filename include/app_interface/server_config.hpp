@@ -13,7 +13,8 @@ struct ServerConfig {
     std::size_t maxHeaderBytes = 8192;
     std::size_t maxBodyBytes = 8192;        
     std::size_t maxPendingClients = 8;      // max clients waiting in queue
-    std::chrono::seconds headerTimeout{15};
-    std::chrono::seconds bodyTimeout{60};
-    std::chrono::seconds idleTimeout{30};
+    std::chrono::milliseconds headerTimeout{15000};
+    std::chrono::milliseconds bodyTimeout{60000};
+    std::chrono::milliseconds idleTimeout{30000};
+    std::chrono::milliseconds sendTimeout{5000};
 };
