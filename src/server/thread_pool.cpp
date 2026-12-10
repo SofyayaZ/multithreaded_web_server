@@ -1,7 +1,8 @@
 #include "thread_pool.hpp"
 
 #include "app_interface/server_config.hpp"
-#include "client_handler.hpp"
+#include "connection/connection.hpp"
+#include "transport/tcp_transport.hpp"
 #include <cstddef>
 #include <iostream>
 
@@ -64,6 +65,13 @@ void ThreadPool::worker() {
         clients.pop();
         lock.unlock();
 
-        handleClient(clientSocket, router, serializer, config);
+        auto transport = TcpTransport::create(std::move(clientSocket));
+        if (!transport) {
+            continue;
+        }
+        auto owned = std::make_unique<TcpTransport>(std::move(transport.value()));
+
+        Connection connection(std::move(owned), router, serializer, config);
+        connection.run();
     }
 }
