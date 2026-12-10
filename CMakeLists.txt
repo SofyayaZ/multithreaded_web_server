@@ -12,7 +12,9 @@ add_executable(unit_tests)
 
 # Server library
 add_library(http_server_lib STATIC 
-            src/adapters/adapt_handler.cpp 
+            src/adapters/adapt_handler.cpp
+
+            src/connection/connection.cpp
 
             src/http/request_parser.cpp 
             src/http/response_serializer.cpp 
@@ -71,6 +73,7 @@ include(CTest)
 target_sources(unit_tests
                PRIVATE
                tests/test_client_handler.cpp
+               tests/test_connection.cpp
                tests/test_headers.cpp
                tests/test_http_status.cpp
                tests/test_request_parser.cpp
